@@ -1,0 +1,27 @@
+{
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:00000000-0000-0000-0000-000000000000.json": {
+    "status": 404
+  },
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:039ddb9d-0c01-42ac-b29a-cedb273d96d4.json": "srf-008.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:0ac6113a-5291-4933-9caa-f69d7c00bfbf.json": "srf-010.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:2190e738-f969-48ea-ac6d-6eff4d567793.json": "srf-004.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:26fb21cb-86c7-4cab-b5d6-7bfcaa0cb8b4.json": "srf-017.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:2b420322-47d1-4b2f-8d1c-ba8ff0c1c308.json": "srf-013.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:2d69ed5d-2ec0-4c7a-8080-da391ab6608e.json": "srf-011.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:49b5a0e6-8b59-46b1-8a4d-f57c36b07021.json": "srf-020.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:58443a47-e12b-487a-a756-45db96d7b744.json": "srf-019.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:7cff6abb-0a64-40d9-b4e0-2a53a80b4fbd.json": "srf-009.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:8190bfff-1f48-4284-8f9c-92998d76c8d4.json": "srf-021.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:886c587a-9f13-471d-aa09-2e78fc970154.json": "srf-015.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:a0e584f7-4ab6-48ae-b33e-f6e2feeac8b5.json": "srf-007.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:a1b15195-9c13-41ae-9197-3c2271bfed03.json": "srf-003.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:b16503cd-28dd-4faa-8960-5f51e6d7f1bc.json": "srf-016.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:cd6e03a9-aead-4520-bc34-af18cf001d75.json": "srf-014.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:d1a9d809-115b-45e3-be85-e13b2ffa4343.json": "srf-002.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:d498564d-30f0-4a11-9bc5-2ba969f8c6ce.json": "srf-006.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:dff56b87-f5d4-4017-a578-be2de1b67367.json": "srf-012.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:e4f49841-f25b-4412-a806-95f55171111a.json": "srf-005.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:ffb841c8-9311-4f6e-bc1a-2f097e448dc4.json": "srf-018.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/srf/mediaList/video/latest/byShow/c5868792-f180-0001-7d9a-53801d5e10b8?pageSize=50": "srf-022.json",
+  "https://il.srgssr.ch/integrationlayer/2.0/srf/searchResultMediaList?q=der+bestatter&pageSize=20&mediaType=video": "srf-001.json"
+}

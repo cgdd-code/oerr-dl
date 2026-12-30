@@ -1,0 +1,100 @@
+<header class="wrap head">
+<h1>Download a series with 8 episodes and shrink it</h1>
+<p class="lead">This guide takes you from the search to the finished files on a Mac. You need no prior knowledge. In the end you have eight episodes in one folder, taking about 640 MB instead of 2.7 GB.</p>
+<p class="small">The app is in German, so every label is given in German with a translation. The series “Die Inselwerft” (The Island Shipyard) and all titles in the pictures are made up. Sizes and times are examples; yours will differ.</p>
+<div class="facts">
+<div><b>10 minutes</b> of clicking for you</div>
+<div><b>about 1 hour</b> of work for the Mac, depending on model and internet</div>
+<div><b>5 GB</b> of free space to be safe</div>
+</div>
+</header>
+<nav class="wrap toc" aria-label="Steps"><a href="#install">Install</a><a href="#search">Search</a><a href="#season">Get the season</a><a href="#choose">Choose a version</a><a href="#start">Start</a><a href="#shrink">Shrink</a><a href="#watch">Watch</a><a href="#help">If you get stuck</a></nav>
+<div class="wrap steps">
+<section id="install"><h2>Install the program</h2>
+<div>
+<p>You need a Mac with an Apple chip, that is M1 or later.</p>
+<ol>
+<li>Get <a href="{{mac}}">oerr-dl for Mac</a>. The file ends up in your “Downloads” folder.</li>
+<li>Double-click it and drag the icon onto the <b>Applications</b> folder.</li>
+<li>Start oerr-dl from “Applications”.</li>
+</ol>
+<p>The first time, the Mac says it cannot check the program. Close the message and open System Settings. Under <b>Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. The <a href="{{faq}}#warnung">questions page</a> explains why.</p>
+</div></section>
+
+<section id="search"><h2>Search for the series</h2>
+<div>
+<p>Type the name of the series at the top and click <b>Suchen</b> (search). The blue buttons next to it show which broadcasters are searched.</p>
+<p>The results appear in the middle. Each starts with something like <b>S01E03</b>, which means season 1, episode 3.</p>
+<p>Our example shows only four results although the season has eight episodes. That is normal: a search often does not return everything.</p>
+</div>
+{{bild suche|Search for Die Inselwerft with four episodes found}}
+</section>
+
+<section id="season"><h2>Get the whole season</h2>
+<div>
+<ol>
+<li>On the left, under <b>Serie / Thema</b> (series / topic), tick the series.</li>
+<li>Below that, under <b>Staffel</b> (season), click <b>1</b>.</li>
+<li>Above the results, click <b>Ausgewählte Staffeln laden</b> (load selected seasons).</li>
+</ol>
+<p>The program now fetches the complete list of episodes, but no videos yet. On the left it then says “Staffel 1 vollständig: 8 Folgen” (season 1 complete: 8 episodes).</p>
+<p>Click <b>Alle auswählen</b> (select all). Every episode gets a tick, and the button above them reads <b>Zur Downloadliste (8)</b> (to the download list). Click it.</p>
+</div>
+{{bild staffel|All eight episodes of the season are ticked}}
+</section>
+
+<section id="choose"><h2>Choose quality and shrinking</h2>
+<div>
+<p>A window opens, and the program briefly checks which versions exist.</p>
+<ol>
+<li>Leave <b>Unterordner im Download-Ordner anlegen</b> (create subfolders) switched on. The series then gets its own folder.</li>
+<li>Tick <b>Nach dem Laden umcodieren</b> (re-encode after downloading). Re-encoding means that your Mac packs the video into a smaller file once it has been downloaded.</li>
+<li>Choose <b>AV1 – Platzsparer extrem</b> (extreme space saver). AV1 is the name of a modern way of packing video.</li>
+<li>At the bottom, next to <b>SD (540p)</b>, click <b>Alle hinzufügen</b> (add all).</li>
+</ol>
+<p><b>Why not Full HD?</b> The number before the “p” tells you how many rows of dots make up the picture. More dots mean a sharper picture. But the space saver always reduces it to 360p at most. A larger original would only take longer to download and to process.</p>
+<p class="note">The space saver makes the picture clearly softer. That is fine for a phone, a tablet or talk shows. If you want to watch on a big TV, choose plain “AV1” or leave the box unticked.</p>
+</div>
+{{bild version|Download window with re-encoding switched on and the method AV1 Platzsparer extrem selected}}
+</section>
+
+<section id="start"><h2>Start the download</h2>
+<div>
+<p>The eight episodes are now in the download list at the bottom. Nothing is downloaded until you click <b>Starten</b> (start) there.</p>
+<p>Three episodes download at the same time while the others wait. The bars show how far each one is.</p>
+<p>You can keep using your Mac. As long as there is work to do, oerr-dl keeps it awake. Do not close the lid of a MacBook, and connect it to power.</p>
+</div>
+{{bild laden|Download list: the first episode is already being re-encoded, three more are downloading}}
+</section>
+
+<section id="shrink"><h2>The Mac shrinks the videos</h2>
+<div>
+<p>Once an episode has been downloaded, it says “Wartet aufs Umcodieren” (waiting to be re-encoded) and then “Wird umcodiert” (being re-encoded). The processor, the part of your Mac that does the calculating, is busy now. It gets warm and you may hear the fan. That is fine, and other programs take priority.</p>
+<p>In our tests on a Mac with M4 Pro this ran 10 to 14 times as fast as playback. A 45-minute episode takes about 3 to 5 minutes there. Simpler Macs need longer.</p>
+<p>There is nothing for you to do. If you quit the program, it carries on next time. A re-encoding that was interrupted starts over.</p>
+</div>
+{{bild umcodieren|Three episodes are finished, two are being re-encoded, three are waiting}}
+</section>
+
+<section id="watch"><h2>Watch the episodes</h2>
+<div>
+<p>All eight rows are green and say <b>Fertig</b> (finished). Next to that you see how much space you saved: in this example 338 MB became 76 MB. MB measures the size of a file; a phone photo has about 3 MB.</p>
+<ol>
+<li>Click the folder icon in a row. The folder <b>Movies › oerr-dl › Die Inselwerft › Staffel 01</b> opens.</li>
+<li>Install the free player <a href="https://www.videolan.org/vlc/">VLC</a> once. The Mac’s own QuickTime Player does not open these files.</li>
+<li>Right-click an episode and choose <b>Open With › VLC</b>.</li>
+</ol>
+<p>The files end in <code>.mkv</code>. That is just the type of container. Title, description and subtitles are stored inside, if the broadcaster provides them.</p>
+</div>
+{{bild fertig|All eight episodes are finished, each about 77 percent smaller}}
+</section>
+
+<section id="help"><h2>If you get stuck</h2>
+<div>
+<p><b>“Ausgewählte Staffeln laden” is grey:</b> hold the mouse over it to see the reason. Usually the series or season is not selected on the left yet.</p>
+<p><b>An episode shows a time:</b> there was an error, and the program will try again by itself at that time. The circular arrow in the row starts the attempt right away.</p>
+<p><b>“Umcodieren fehlgeschlagen” (re-encoding failed):</b> you still have the episode, just in its original size.</p>
+<p><b>The picture is too soft for you:</b> download one episode again with the method “AV1” and compare.</p>
+<p>There is more on the <a href="{{faq}}">questions and answers</a> page.</p>
+</div></section>
+</div>

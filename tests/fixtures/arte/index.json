@@ -1,0 +1,23 @@
+{
+  "https://api-cdn.arte.tv/api/emac/v4/de/web/zones/8fbf35e4-324d-4d3e-a194-28f7d288789b/content?collectionId=RC-022917&page=1&pageId=collection&subCollectionId=RC-022918&type=collection": "arte-015.json",
+  "https://api.arte.tv/api/emac/v4/de/web/zones/f75e7b54-a37b-4f8f-b01b-dbefa877c041/content?page=1&query=Tschernobyl": "arte-001.json",
+  "https://api.arte.tv/api/player/v2/config/de/068404-000-A": "arte-008.json",
+  "https://api.arte.tv/api/player/v2/config/de/095155-001-A": "arte-016.json",
+  "https://api.arte.tv/api/player/v2/config/de/095155-002-A": "arte-017.json",
+  "https://api.arte.tv/api/player/v2/config/de/095155-003-A": "arte-018.json",
+  "https://api.arte.tv/api/player/v2/config/de/095155-004-A": "arte-019.json",
+  "https://api.arte.tv/api/player/v2/config/de/095155-005-A": "arte-020.json",
+  "https://api.arte.tv/api/player/v2/config/de/095155-006-A": "arte-021.json",
+  "https://api.arte.tv/api/player/v2/config/de/106527-019-A": "arte-013.json",
+  "https://api.arte.tv/api/player/v2/config/de/111706-010-A": "arte-010.json",
+  "https://api.arte.tv/api/player/v2/config/de/118182-000-A": "arte-012.json",
+  "https://api.arte.tv/api/player/v2/config/de/118608-004-A": "arte-009.json",
+  "https://api.arte.tv/api/player/v2/config/de/123322-000-A": "arte-011.json",
+  "https://api.arte.tv/api/player/v2/config/de/126244-032-A": "arte-003.json",
+  "https://api.arte.tv/api/player/v2/config/de/126925-065-A": "arte-004.json",
+  "https://api.arte.tv/api/player/v2/config/de/129417-011-A": "arte-007.json",
+  "https://api.arte.tv/api/player/v2/config/de/130389-000-A": "arte-002.json",
+  "https://api.arte.tv/api/player/v2/config/de/132826-000-A": "arte-005.json",
+  "https://api.arte.tv/api/player/v2/config/de/132913-000-A": "arte-006.json",
+  "https://www.arte.tv/de/videos/RC-022917/die-welt-von-morgen/": "arte-014.html"
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "externalBin": ["binaries/ffmpeg"],
+    "resources": {
+      "binaries/ffmpeg-LICENSE.txt": "ffmpeg-LICENSE.txt",
+      "../NOTICE": "NOTICE",
+      "../LICENSE": "LICENSE.txt",
+      "../THIRD-PARTY-LICENSES": "THIRD-PARTY-LICENSES.txt"
+    }
+  }
+}

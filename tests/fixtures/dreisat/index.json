@@ -1,0 +1,10 @@
+{
+  "https://api.3sat.de/content/documents/streets-of-berlin-chausseestrasse-100.json": "dreisat-007.json",
+  "https://api.3sat.de/search/documents?q=*&paths=%2Fzdf%2Fgesellschaft%2Fstreets-of-berlin&contentTypes=episode&sortBy=date&sortOrder=desc&hasVideo=true&limit=24&page=1": "dreisat-008.json",
+  "https://api.3sat.de/search/documents?q=streets+of+berlin&hasVideo=true&limit=24&page=1": "dreisat-002.json",
+  "https://api.3sat.de/tmd/2/android_native_5/vod/ptmd/3sat/261201_streets_of_berlin_chausseestrasse_sbpug/2": "dreisat-003.json",
+  "https://api.3sat.de/tmd/2/android_native_5/vod/ptmd/3sat/261201_streets_of_berlin_kantstrasse_sbpug/2": "dreisat-004.json",
+  "https://api.3sat.de/tmd/2/android_native_5/vod/ptmd/3sat/261201_streets_of_berlin_potsdamer_sbpug/2": "dreisat-005.json",
+  "https://api.3sat.de/tmd/2/android_native_5/vod/ptmd/3sat/261201_streets_of_berlin_schoenhauser_sbpug/2": "dreisat-006.json",
+  "https://www.3sat.de/suche": "dreisat-001.html"
+}

@@ -1,0 +1,29 @@
+[package]
+name = "oerr-providers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait = "0.1.95"
+base64 = "0.23"
+chrono = { version = "0.4.46", default-features = false, features = ["serde", "std", "clock"] }
+chrono-tz = "0.10.4"
+futures = "0.3.34"
+oerr-core = { version = "0.9.2", path = "../oerr-core" }
+regex = "1.13.2"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "gzip", "brotli", "http2", "charset"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.24"
+tokio = { version = "1.55.1", features = ["sync", "time", "macros"] }
+tracing = "0.1.45"
+url = "2.5.9"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tokio = { version = "1.55.1", features = ["rt-multi-thread", "macros", "test-util"] }

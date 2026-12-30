@@ -1,0 +1,20 @@
+[package]
+name = "oerr-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono = { version = "0.4.46", default-features = false, features = ["serde", "std", "clock"] }
+oerr-core = { version = "0.9.2", path = "../oerr-core" }
+oerr-downloader = { version = "0.9.2", path = "../oerr-downloader" }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.24"
+tracing = "0.1.45"
+
+[lints]
+workspace = true

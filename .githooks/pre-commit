@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Schneller Vorab-Check vor jedem Commit (aktivieren: git config core.hooksPath .githooks)
+set -e
+# Privatsphäre: nur GitHub-Noreply-Adressen als Autor/Committer zulassen (siehe AGENTS.md).
+for ident in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+  if ! git var "$ident" | grep -q '@users\.noreply\.github\.com>'; then
+    echo "✗ $ident ist keine GitHub-Noreply-Adresse."
+    echo '  git config --local user.email "<ID>+<login>@users.noreply.github.com"'
+    exit 1
+  fi
+done
+if git diff --cached --name-only | grep -q '\.rs$'; then
+  cargo fmt --all -- --check >/dev/null 2>&1 || { echo "✗ cargo fmt nötig (cargo fmt --all)"; exit 1; }
+fi

@@ -1,0 +1,35 @@
+# Rust
+/target/
+**/target/
+
+# Node / Frontend
+node_modules/
+/ui/dist/
+/dist/
+build/
+
+# Tauri-Sidecars (werden per scripts/fetch-ffmpeg.* geladen, nicht eingecheckt)
+/src-tauri/binaries/
+/src-tauri/gen/schemas/
+
+# Build-Artefakte (DMG/MSI werden lokal bzw. in CI gebaut, nie eingecheckt)
+*.dmg
+*.msi
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+/.vscode/*
+!/.vscode/extensions.json
+/.idea/
+
+# Werkzeuge
+/.claude/
+__pycache__/
+.venv/
+
+# Sonstiges
+*.log
+.env
+.env.*
+/tmp/

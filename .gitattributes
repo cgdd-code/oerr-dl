@@ -1,0 +1,2 @@
+# Shell-Skripte laufen in der CI unter MSYS2 und vertragen keine Windows-Zeilenenden.
+*.sh text eol=lf

@@ -1,0 +1,20 @@
+[package]
+name = "oerr-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono = { version = "0.4.46", default-features = false, features = ["serde", "std", "clock"] }
+chrono-tz = "0.10.4"
+regex = "1.13.2"
+serde = { version = "1.0.230", features = ["derive"] }
+unicode-normalization = "0.1.26"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json = "1.0.157"

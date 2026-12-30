@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "externalBin": ["binaries/ffmpeg"],
+    "resources": {
+      "binaries/ffmpeg-LICENSE-windows.txt": "ffmpeg-LICENSE.txt",
+      "../NOTICE": "NOTICE",
+      "../LICENSE": "LICENSE.txt",
+      "../THIRD-PARTY-LICENSES": "THIRD-PARTY-LICENSES.txt"
+    },
+    "windows": {
+      "nsis": {
+        "languages": ["German"],
+        "installerIcon": "icons/icon.ico"
+      },
+      "wix": { "language": "de-DE" }
+    }
+  }
+}

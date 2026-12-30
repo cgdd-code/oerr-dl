@@ -1,0 +1,29 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/oerr-core",
+    "crates/oerr-providers",
+    "crates/oerr-downloader",
+    "crates/oerr-store",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "0.9.2"
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/cgdd-code/oerr-dl"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Zeilennummern in Fehlermeldungen genügen; volle Debug-Daten machen `target` um ein Vielfaches größer.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

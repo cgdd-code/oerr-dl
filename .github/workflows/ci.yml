@@ -1,0 +1,139 @@
+# CI läuft bewusst NUR auf Windows. macOS-Builds/DMGs entstehen ausschließlich lokal
+# (scripts/build-macos.sh) – siehe AGENTS.md.
+name: CI (Windows)
+
+on:
+  push:
+    branches: [main]
+    # Reine Dokumentation und die Projektseite nicht prüfen.
+    paths-ignore: ["**.md", "docs/**", "site/**", ".github/workflows/pages.yml"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      bundle:
+        description: "Windows-Installer (.msi/NSIS) bauen und ans Release hängen"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Auf main laufende Jobs zu Ende laufen lassen (sonst wird nie ein Lauf fertig).
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Rust-Toolchain (aus rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: UI-Abhängigkeiten
+        run: npm --prefix ui ci --no-fund --no-audit
+
+      - name: cargo fmt
+        run: cargo fmt --all -- --check
+
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: cargo test
+        run: cargo test --workspace
+
+      # Die Action von EmbarkStudios ist ein Container und läuft nur unter Linux.
+      - uses: taiki-e/install-action@fe39cc19c8f6b1bc171c48a13a5da942d7cdecbd # v2
+        with:
+          tool: cargo-deny
+      - name: cargo deny (Lizenzen)
+        run: cargo deny check licenses bans sources
+
+      - name: UI typecheck / lint / tests / Lizenzen
+        shell: bash # PowerShell beachtet nur das Ergebnis des letzten Befehls
+        run: |
+          npm --prefix ui run typecheck
+          npm --prefix ui run lint
+          npm --prefix ui test -- --passWithNoTests
+          npm --prefix ui run licenses
+
+  bundle-windows:
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.bundle
+    permissions:
+      contents: write # Installer ans Release hängen
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Rust-Toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: npm --prefix ui ci --no-fund --no-audit
+      - name: ffmpeg aus dem Cache
+        id: ffmpeg
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: src-tauri/binaries
+          key: ffmpeg-windows-${{ hashFiles('scripts/build-ffmpeg-windows.sh', 'scripts/ffmpeg-pkg-config.sh') }}
+      - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        with:
+          msystem: CLANG64
+          install: >-
+            make diffutils mingw-w64-clang-x86_64-clang mingw-w64-clang-x86_64-lld mingw-w64-clang-x86_64-llvm
+            mingw-w64-clang-x86_64-cmake mingw-w64-clang-x86_64-ninja mingw-w64-clang-x86_64-nasm
+      - name: ffmpeg bauen
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        shell: msys2 {0}
+        run: scripts/build-ffmpeg-windows.sh
+      # Sofort sichern, damit ein späterer Fehler nicht zum Neubau zwingt.
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        with:
+          path: src-tauri/binaries
+          key: ${{ steps.ffmpeg.outputs.cache-primary-key }}
+      - name: ffmpeg prüfen
+        shell: bash
+        run: |
+          list="$(src-tauri/binaries/ffmpeg-x86_64-pc-windows-msvc.exe -hide_banner -encoders)"
+          for e in libsvtav1 av1_amf av1_nvenc av1_mf libopus; do grep -q " $e " <<<"$list" || { echo "$e fehlt"; exit 1; }; done
+      - name: Umcodieren mit dem mitgelieferten ffmpeg testen
+        run: "cargo test --release -p oerr-downloader convert::"
+      - name: Tauri-Build (msi + nsis)
+        run: npm --prefix ui run tauri -- build --bundles msi,nsis --config src-tauri/tauri.bundle.windows.conf.json
+      - name: Version im Dateinamen prüfen
+        id: version
+        shell: bash
+        run: |
+          version="$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version *= *"\([^"]*\)".*/\1/p' Cargo.toml)"
+          [ -n "$version" ]
+          ls target/release/bundle/msi/*_"$version"_*.msi target/release/bundle/nsis/*_"$version"_*.exe
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      # Nicht als Artefakt: Dessen kostenloser Speicher ist schnell voll, Release-Dateien zählen nicht dazu.
+      - name: Installer ans Release hängen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ steps.version.outputs.version }}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" target/release/bundle/msi/*.msi target/release/bundle/nsis/*.exe --clobber
+          else
+            echo "Release $tag fehlt, zuerst scripts/release.sh ausführen." >&2
+            exit 1
+          fi

@@ -1,0 +1,13 @@
+{
+  "https://api.dw.com/api/list/mediacenter/1?pageIndex=1": "dw-001.json",
+  "https://api.dw.com/api/list/mediacenter/1?pageIndex=2": "dw-002.json",
+  "https://api.dw.com/api/detail/video/80176607": "dw-003.json",
+  "https://api.dw.com/api/detail/video/80239726": "dw-004.json",
+  "https://api.dw.com/api/detail/video/80264713": "dw-005.json",
+  "https://api.dw.com/api/detail/video/80264968": "dw-006.json",
+  "https://api.dw.com/api/detail/video/80266092": "dw-007.json",
+  "https://api.dw.com/api/detail/video/80269062": "dw-008.json",
+  "https://api.dw.com/api/detail/video/1": {
+    "status": 404
+  }
+}
